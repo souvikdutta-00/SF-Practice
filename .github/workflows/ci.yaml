@@ -22,13 +22,13 @@ jobs:
         - name: Ensure java v11 or greater
           uses: actions/setup-java@v5
           with:
-            java-version: '>=11'
+            java-version: ${{vars.JAVA_VERSION}} 
             distribution: 'zulu'
         
         - name: Ensure python v3.10 or greater
           uses: actions/setup-python@v6
           with:
-            python-version: '>=3.10'  
+            python-version: ${{vars.PYTHON_VERSION}} 
         
         - name: Install Salesforce CLI
           run: npm install -g @salesforce/cli@latest
