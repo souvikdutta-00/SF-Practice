@@ -8,6 +8,11 @@ jobs:
   setup-salesforce:
     name: Build and Validate
     runs-on: ubuntu-latest
+    environment: Dev_Environment
+    env:
+      DEV_ORG_AUTH_PATH: ${{secrets.DEV_ORG_AUTH_PATH}}
+      DEV_ORG_AUTH_URL: ${{secrets.DEV_ORG_AUTH_URL}}
+      DEV_ORG_ALIAS: ${{vars.DEV_ORG_ALIAS}}
 
     steps:
         - name: Check out files
@@ -32,6 +37,12 @@ jobs:
         
         - name: Install Salesforce CLI
           run: npm install -g @salesforce/cli@latest
+
+        - name: Authenticate with Salesforce
+          run: |
+            echo ${{env.DEV_ORG_AUTH_URL}} > ${{env.DEV_ORG_AUTH_PATH}}
+            sf org login sfdx-url --sfdx-url-file ${{env.DEV_ORG_AUTH_PATH}} --alias ${{env.DEV_ORG_ALIAS}}
+            rm ${{env.DEV_ORG_AUTH_PATH}}
   
         - name: Install Latest Salesforce Code Analyzer CLI Plugin
           run: sf plugins install code-analyzer@latest
